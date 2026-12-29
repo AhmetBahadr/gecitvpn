@@ -3,14 +3,23 @@
 Windows ve Linux için VPN programı. İnternet trafiğinizi WireGuard ile şifreler ve tek bir
 güvenli bağlantı üzerinden sunucuya taşır.
 
-**[Windows kurulum paketini indir (sürüm 2.10.1)](https://github.com/alibahadir84ist-cpu/gecitvpn/raw/main/GecitVPN-Kullanici.zip)**
+**[Windows kurulum paketini indir (sürüm 2.12.0)](https://github.com/alibahadir84ist-cpu/gecitvpn/raw/main/GecitVPN-Kullanici.zip)**
 
 **Linux (sürüm 2.11.0):** [x86_64](https://github.com/alibahadir84ist-cpu/gecitvpn/raw/main/GecitVPN-Linux-x86_64.tar.gz) ya da
 [aarch64](https://github.com/alibahadir84ist-cpu/gecitvpn/raw/main/GecitVPN-Linux-aarch64.tar.gz) arşivi.
 Arch Linux'ta arşiv yerine aşağıdaki adımları kullanın.
 
-> Bağlanmak için sunucunun yöneticisinin verdiği bir anahtar gerekir. Programdan
-> kayıt olmak şu an kapalı. Anahtarınız yoksa program açılır ama bağlanamaz.
+> Bağlanmak için sunucunun yöneticisinden bir **kullanım parolası** ya da **anahtar**
+> almanız gerekir. İkisi de bu sayfada yazmaz. Parola yalnızca Windows'ta geçer,
+> Linux'ta anahtar gerekir.
+
+## Ücretsiz kullanım (Windows)
+
+Kullanım parolasıyla, kayıt olmadan ABD'deki sunucudan ayda 1 GB kullanırsınız.
+
+- 1 GB dolunca bağlantı durur, ayın birinde yenilenir.
+- Hak bilgisayara aittir. Programı silip yeniden kurmak yenisini vermez.
+- Yer ve sunucunun aylık toplam verisi sınırlıdır. Dolarsa bir süre girilemeyebilir.
 
 ## Windows'ta kurulum
 
@@ -18,7 +27,8 @@ Arch Linux'ta arşiv yerine aşağıdaki adımları kullanın.
 2. Program imzalı olmadığı için Windows uyarabilir. Dosyayı bu sayfadan indirdiyseniz
    **Ek bilgi**, sonra **Yine de çalıştır** seçin.
 3. **Kur** düğmesine basın, Windows izin isteyince **Evet** deyin.
-4. Program açılınca `gecit1-` ile başlayan anahtarınızı yapıştırın.
+4. Program açılınca kullanım parolasını yazıp **Ücretsiz kullan** düğmesine basın. Size
+   `gecit1-` ile başlayan bir anahtar verildiyse onun yerine anahtarı yapıştırın.
 5. **Tüneli aç** düğmesine basın ve Windows iznine yine **Evet** deyin.
 
 Anahtar ilk kullanıldığı bilgisayarda etkinleşir ve başka bilgisayarda çalışmaz.
@@ -72,14 +82,16 @@ yeterli, buradan yeniden indirmeniz gerekmez.
 
 Sunucunun yöneticisi ne zaman ve hangi IP adresinden bağlandığınızı ve ne kadar veri
 kullandığınızı görebilir. Girdiğiniz sitelerin adı yalnızca siz izin verirseniz
-kaydedilir. Ayrıntılar programın altındaki **KVKK aydınlatma metni** bağlantısındadır.
+kaydedilir. Ücretsiz kullanımda, hakkın aynı bilgisayara bir kez verilmesi için
+bilgisayarınızın donanım kimliğinin özeti de saklanır ve kaydınız ABD'deki sunucuya
+gider. Ayrıntılar programın altındaki **KVKK aydınlatma metni** bağlantısındadır.
 
 ## Dosyayı doğrulama
 
 `GecitVPN-Kullanici.zip` dosyasının SHA-256 özeti:
 
 ```
-7ce4ea9afc35771f40c18774c302eb371f3d7a754912b74d3b7d6aaef536f7a7
+5e1bb04491ea10fb7abb5a00df2b21f63e7af9eac1535db8614be18ce5c827ad
 ```
 
 PowerShell'de kendiniz bakabilirsiniz:
