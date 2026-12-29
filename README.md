@@ -1,14 +1,17 @@
 # GecitVPN
 
-Windows için VPN programı. İnternet trafiğinizi WireGuard ile şifreler ve tek bir
+Windows ve Linux için VPN programı. İnternet trafiğinizi WireGuard ile şifreler ve tek bir
 güvenli bağlantı üzerinden sunucuya taşır.
 
-**[Kurulum paketini indir (sürüm 2.10.1)](https://github.com/alibahadir84ist-cpu/gecitvpn/raw/main/GecitVPN-Kullanici.zip)**
+**[Windows kurulum paketini indir (sürüm 2.10.1)](https://github.com/alibahadir84ist-cpu/gecitvpn/raw/main/GecitVPN-Kullanici.zip)**
+
+**Linux (sürüm 2.11.0):** [x86_64](https://github.com/alibahadir84ist-cpu/gecitvpn/raw/main/GecitVPN-Linux-x86_64.tar.gz) ya da
+[aarch64](https://github.com/alibahadir84ist-cpu/gecitvpn/raw/main/GecitVPN-Linux-aarch64.tar.gz) arşivi.
 
 > Bağlanmak için sunucunun yöneticisinin verdiği bir anahtar gerekir. Programdan
 > kayıt olmak şu an kapalı. Anahtarınız yoksa program açılır ama bağlanamaz.
 
-## Kurulum
+## Windows'ta kurulum
 
 1. Zip dosyasını indirip açın, içindeki `GecitVPN-Kur.exe` dosyasına çift tıklayın.
 2. Program imzalı olmadığı için Windows uyarabilir. Dosyayı bu sayfadan indirdiyseniz
@@ -19,14 +22,32 @@ güvenli bağlantı üzerinden sunucuya taşır.
 
 Anahtar ilk kullanıldığı bilgisayarda etkinleşir ve başka bilgisayarda çalışmaz.
 
+## Linux'ta kurulum
+
+iproute2, nftables, polkit ve xdg-utils gerekir. Arch Linux için AUR paketi hazırlanıyor.
+
+```bash
+tar xf GecitVPN-Linux-x86_64.tar.gz
+cd gecitvpn
+sudo ./kur.sh
+```
+
+Uygulama menüsünden **GecitVPN**'i açın, anahtarınızı yapıştırın ve **Tüneli aç**
+düğmesine basın. Program yönetici parolanızı sorar. Masaüstü olmadan kullanmak için:
+
+```bash
+gecitvpn-cli import gecit1-...
+sudo gecitvpn-cli tun
+```
+
 ## Güncelleme
 
-Yeni sürüm çıkınca program size söyler. **Güncelle** düğmesine basmanız yeterli,
+Linux'ta yeni arşivi indirip `sudo ./kur.sh` komutunu yeniden çalıştırın. Windows'ta yeni sürüm çıkınca program size söyler. **Güncelle** düğmesine basmanız yeterli,
 buradan yeniden indirmeniz gerekmez.
 
 ## Bağlanamıyorsanız
 
-- Başka bir VPN, GoodbyeDPI ya da Zapret açıksa önce onu kapatın.
+- Başka bir VPN, GoodbyeDPI, Zapret ya da ByeDPI açıksa önce onu kapatın.
 - Sayfanın altındaki **Sorunu bul** düğmesine basın, hangi adımın takıldığını yazar.
 - **Raporu kopyala** ile raporu yöneticinize gönderin. Raporda anahtarınız bulunmaz.
 
@@ -50,7 +71,15 @@ PowerShell'de kendiniz bakabilirsiniz:
 Get-FileHash .\GecitVPN-Kullanici.zip
 ```
 
+Linux arşivlerinin SHA-256 özetleri `sha256sum` ile aynı çıkmalı:
+
+```
+c9b7728f14e2de27362fc713009b872cebe93c5896207086eaf2c0b1c1ab5a5d  GecitVPN-Linux-x86_64.tar.gz
+58037374834672bae4d5bbd3ca14bfd6a38a8b5a345c6617a2f907e84c9b1c58  GecitVPN-Linux-aarch64.tar.gz
+```
+
 ## Gereksinimler
 
-64 bit Windows 10 ya da 11. Program [wireguard-go](https://git.zx2c4.com/wireguard-go/)
-ve [Wintun](https://www.wintun.net/) kullanır.
+64 bit Windows 10 ya da 11, ya da çekirdeği 5.12 veya daha yeni bir Linux. Program [wireguard-go](https://git.zx2c4.com/wireguard-go/)
+ve [Wintun](https://www.wintun.net/) kullanır. Linux'taki bileşenlerin lisansları arşivin
+içindeki `LICENSE` dosyasındadır.
