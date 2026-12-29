@@ -5,20 +5,20 @@ güvenli bağlantı üzerinden sunucuya taşır.
 
 **[Windows kurulum paketini indir (sürüm 2.12.0)](https://github.com/alibahadir84ist-cpu/gecitvpn/raw/main/GecitVPN-Kullanici.zip)**
 
-**Linux (sürüm 2.11.0):** [x86_64](https://github.com/alibahadir84ist-cpu/gecitvpn/raw/main/GecitVPN-Linux-x86_64.tar.gz) ya da
+**Linux (sürüm 2.12.1):** [x86_64](https://github.com/alibahadir84ist-cpu/gecitvpn/raw/main/GecitVPN-Linux-x86_64.tar.gz) ya da
 [aarch64](https://github.com/alibahadir84ist-cpu/gecitvpn/raw/main/GecitVPN-Linux-aarch64.tar.gz) arşivi.
 Arch Linux'ta arşiv yerine aşağıdaki adımları kullanın.
 
 > Bağlanmak için sunucunun yöneticisinden bir **kullanım parolası** ya da **anahtar**
-> almanız gerekir. İkisi de bu sayfada yazmaz. Parola yalnızca Windows'ta geçer,
-> Linux'ta anahtar gerekir.
+> almanız gerekir. İkisi de bu sayfada yazmaz.
 
-## Ücretsiz kullanım (Windows)
+## Ücretsiz kullanım
 
 Kullanım parolasıyla, kayıt olmadan ABD'deki sunucudan ayda 1 GB kullanırsınız.
 
 - 1 GB dolunca bağlantı durur, ayın birinde yenilenir.
-- Hak bilgisayara aittir. Programı silip yeniden kurmak yenisini vermez.
+- Hak bilgisayara aittir. Programı silip yeniden kurmak yenisini vermez. Aynı
+  bilgisayardaki Windows ve Linux tek hak sayılır.
 - Yer ve sunucunun aylık toplam verisi sınırlıdır. Dolarsa bir süre girilemeyebilir.
 
 ## Windows'ta kurulum
@@ -55,8 +55,15 @@ cd gecitvpn
 sudo ./kur.sh
 ```
 
-**Kullanım.** Uygulama menüsünden **GecitVPN**'i açın, anahtarınızı yapıştırın ve **Tüneli aç**
-düğmesine basın. Program yönetici parolanızı sorar. Masaüstü olmadan kullanmak için:
+**Kullanım.** Uygulama menüsünden **GecitVPN**'i açın. Kullanım parolasını yazıp **Ücretsiz
+kullan** düğmesine basın ya da anahtarınızı yapıştırın, sonra **Tüneli aç** deyin. Sistem
+yönetici parolanızı sorar: ücretsiz başlarken bilgisayarın donanım kimliğini okumak, tüneli
+açarken ağ ayarları için. Bu parola GecitVPN'e gelmez.
+
+Parola penceresi için masaüstünüzde bir polkit aracısı çalışmalıdır. GNOME ve KDE'de
+kendiliğinden vardır, sade pencere yöneticilerinde ayrıca kurmanız gerekebilir.
+
+Anahtarla, masaüstü olmadan kullanmak için:
 
 ```bash
 gecitvpn-cli import gecit1-...
@@ -103,8 +110,8 @@ Get-FileHash .\GecitVPN-Kullanici.zip
 Linux arşivlerinin SHA-256 özetleri `sha256sum` ile aynı çıkmalı:
 
 ```
-c9b7728f14e2de27362fc713009b872cebe93c5896207086eaf2c0b1c1ab5a5d  GecitVPN-Linux-x86_64.tar.gz
-58037374834672bae4d5bbd3ca14bfd6a38a8b5a345c6617a2f907e84c9b1c58  GecitVPN-Linux-aarch64.tar.gz
+7f78c6a60cda90db9049f4e4c84418d2c0e19be6ff27d031e5e5f101dec7d3fd  GecitVPN-Linux-x86_64.tar.gz
+7b8c063cbf5c1b2054bdd64b3e446060752df5032bb5ed14b64ec94695a689fb  GecitVPN-Linux-aarch64.tar.gz
 ```
 
 ## Gereksinimler
