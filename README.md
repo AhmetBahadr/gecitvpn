@@ -7,6 +7,7 @@ güvenli bağlantı üzerinden sunucuya taşır.
 
 **Linux (sürüm 2.11.0):** [x86_64](https://github.com/alibahadir84ist-cpu/gecitvpn/raw/main/GecitVPN-Linux-x86_64.tar.gz) ya da
 [aarch64](https://github.com/alibahadir84ist-cpu/gecitvpn/raw/main/GecitVPN-Linux-aarch64.tar.gz) arşivi.
+Arch Linux'ta arşiv yerine aşağıdaki adımları kullanın.
 
 > Bağlanmak için sunucunun yöneticisinin verdiği bir anahtar gerekir. Programdan
 > kayıt olmak şu an kapalı. Anahtarınız yoksa program açılır ama bağlanamaz.
@@ -24,7 +25,19 @@ Anahtar ilk kullanıldığı bilgisayarda etkinleşir ve başka bilgisayarda ça
 
 ## Linux'ta kurulum
 
-iproute2, nftables, polkit ve xdg-utils gerekir. Arch Linux için AUR paketi hazırlanıyor.
+**Arch Linux ve türevleri.** Paketi kendiniz yaparsınız, sonra onu `pacman` yönetir:
+
+```bash
+sudo pacman -S --needed git base-devel
+git clone --depth 1 https://github.com/alibahadir84ist-cpu/gecitvpn
+cd gecitvpn/arch
+makepkg -si
+```
+
+Paket AUR'da henüz yok. AUR'da bu adla bir paket görürseniz ve bu sayfa ondan söz
+etmiyorsa bizim değildir.
+
+**Diğer dağıtımlar.** iproute2, nftables, polkit ve xdg-utils gerekir:
 
 ```bash
 tar xf GecitVPN-Linux-x86_64.tar.gz
@@ -32,7 +45,7 @@ cd gecitvpn
 sudo ./kur.sh
 ```
 
-Uygulama menüsünden **GecitVPN**'i açın, anahtarınızı yapıştırın ve **Tüneli aç**
+**Kullanım.** Uygulama menüsünden **GecitVPN**'i açın, anahtarınızı yapıştırın ve **Tüneli aç**
 düğmesine basın. Program yönetici parolanızı sorar. Masaüstü olmadan kullanmak için:
 
 ```bash
@@ -42,8 +55,12 @@ sudo gecitvpn-cli tun
 
 ## Güncelleme
 
-Linux'ta yeni arşivi indirip `sudo ./kur.sh` komutunu yeniden çalıştırın. Windows'ta yeni sürüm çıkınca program size söyler. **Güncelle** düğmesine basmanız yeterli,
-buradan yeniden indirmeniz gerekmez.
+**Windows:** Yeni sürüm çıkınca program size söyler. **Güncelle** düğmesine basmanız
+yeterli, buradan yeniden indirmeniz gerekmez.
+
+**Linux:** Program kendini güncellemez. Arch'ta `gecitvpn/arch` klasöründe `git pull` ve
+`makepkg -si` komutlarını çalıştırın. Diğer dağıtımlarda yeni arşivi indirip
+`sudo ./kur.sh` komutunu yineleyin.
 
 ## Bağlanamıyorsanız
 

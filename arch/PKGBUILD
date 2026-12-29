@@ -1,0 +1,24 @@
+# Maintainer: alibahadir84ist-cpu <360366690+alibahadir84ist-cpu@users.noreply.github.com>
+
+pkgname=gecitvpn-bin
+pkgver=2.11.0
+pkgrel=1
+pkgdesc="VPN client that carries WireGuard inside one TLS connection (needs a key from the server's administrator)"
+arch=('x86_64' 'aarch64')
+url="https://github.com/alibahadir84ist-cpu/gecitvpn"
+license=('LicenseRef-GecitVPN' 'MIT' 'BSD-3-Clause')
+depends=('hicolor-icon-theme' 'iproute2' 'nftables' 'polkit' 'xdg-utils')
+optdepends=('zenity: messages on the desktop'
+            'kdialog: messages on the desktop, for KDE')
+provides=('gecitvpn')
+conflicts=('gecitvpn')
+options=('!strip' '!debug')
+source_x86_64=("$pkgname-$pkgver-x86_64.tar.gz::$url/raw/v$pkgver/GecitVPN-Linux-x86_64.tar.gz")
+source_aarch64=("$pkgname-$pkgver-aarch64.tar.gz::$url/raw/v$pkgver/GecitVPN-Linux-aarch64.tar.gz")
+sha256sums_x86_64=('c9b7728f14e2de27362fc713009b872cebe93c5896207086eaf2c0b1c1ab5a5d')
+sha256sums_aarch64=('58037374834672bae4d5bbd3ca14bfd6a38a8b5a345c6617a2f907e84c9b1c58')
+
+package() {
+  DESTDIR="$pkgdir" sh gecitvpn/kur.sh
+  ln -s gecitvpn "$pkgdir/usr/share/licenses/$pkgname"
+}
